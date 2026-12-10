@@ -17,6 +17,7 @@ public class Info extends ComponentBase {
     private String description;
     private String domain;
     private Owner owner;
+    private Team team;
     private List<ContactPoint> contactPoints = new ArrayList<>();
 
     public void accept(DataProductVersionVisitor visitor) {
@@ -93,6 +94,14 @@ public class Info extends ComponentBase {
 
     public void setOwner(Owner owner) {
         this.owner = owner;
+    }
+
+    public Team getTeam() {
+        return team;
+    }
+
+    public void setTeam(Team team) {
+        this.team = team;
     }
 
     public List<ContactPoint> getContactPoints() {

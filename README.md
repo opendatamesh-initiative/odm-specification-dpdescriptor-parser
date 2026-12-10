@@ -120,6 +120,54 @@ The block is **not** part of the blueprint manifest itself; it is embedded in th
 
 Typical writers (for example the blueprint platform instantiate use case) populate this block using the shared `Parser` deserialize → mutate → serialize flow so both **JSON and YAML** descriptors round-trip consistently. Consumers can use the stored UUIDs and names to link back to blueprint catalog UIs or to support future governance checks (for example verifying that a data product still matches its originating blueprint and parameters).
 
+## Data product team (`info.team`, DPDS 1.1.0)
+
+DPDS 1.1.0 adds an optional `info.team` object that declares the team responsible for the data product and the roles of its members. Its structure is the same as the team object of the Bitol Open Data Contract Standard (ODCS v3.1+) and Open Data Product Standard (ODPS). `info.owner` is unchanged, and a DPDS 1.0.0 descriptor without `team` parses and serializes exactly as before.
+
+### Model
+
+- Java types: `org.opendatamesh.dpds.model.info.Team` and `org.opendatamesh.dpds.model.info.TeamMember`
+- Parent: `Info` exposes it via `getTeam()` / `setTeam()`
+- Visitors: `InfoVisitor#visit(Team)` and `InfoVisitor#visit(TeamMember)`; `x-` extensions are kept as additional properties, like every other component
+
+| Team property | Description |
+| --- | --- |
+| `id` | Team identifier |
+| `name` | Team name |
+| `description` | Team description |
+| `members` | Array of team members |
+| `tags`, `customProperties`, `authoritativeDefinitions` | Same as ODCS / ODPS |
+
+| Team member property | Description |
+| --- | --- |
+| `username` | Required. Member identifier (for example an email) |
+| `name` | Member name |
+| `role` | Free-text role (for example `owner`, `data steward`, `technical owner`) |
+| `dateIn`, `dateOut` | ISO dates (`YYYY-MM-DD`) when the member joined or left the role, kept as strings |
+| `replacedByUsername` | Username of the member who replaced this one |
+| `description`, `tags`, `customProperties`, `authoritativeDefinitions` | Same as ODCS / ODPS |
+
+### Example
+
+```json
+{
+  "dataProductDescriptor": "1.1.0",
+  "info": {
+    "name": "sales-orders",
+    "version": "1.0.0",
+    "owner": { "id": "john.doe@company.com" },
+    "team": {
+      "id": "sales-analytics",
+      "name": "Sales Analytics",
+      "members": [
+        { "username": "john.doe@company.com", "role": "owner" },
+        { "username": "jane.smith@company.com", "role": "data steward", "dateIn": "2026-01-10" }
+      ]
+    }
+  }
+}
+```
+
 ## Examples
 #### Parsing textual descriptor into DataProductVersionDPDS object
 ```java
