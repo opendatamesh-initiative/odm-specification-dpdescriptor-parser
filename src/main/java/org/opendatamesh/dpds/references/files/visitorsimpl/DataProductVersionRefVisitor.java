@@ -35,6 +35,9 @@ public class DataProductVersionRefVisitor extends RefVisitor implements DataProd
         if (info.getOwner() != null) {
             info.getOwner().accept(infoVisitor);
         }
+        if (info.getTeam() != null) {
+            info.getTeam().accept(infoVisitor);
+        }
         if (info.getContactPoints() != null) {
             info.getContactPoints().forEach(cp -> cp.accept(infoVisitor));
         }

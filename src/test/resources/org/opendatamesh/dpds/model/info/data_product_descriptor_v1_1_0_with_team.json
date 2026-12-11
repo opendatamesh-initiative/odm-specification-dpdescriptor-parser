@@ -1,0 +1,85 @@
+{
+  "dataProductDescriptor": "1.1.0",
+  "info": {
+    "fullyQualifiedName": "urn:dpds:company:dataproducts:sales-orders:1",
+    "domain": "sales",
+    "name": "sales-orders",
+    "version": "1.0.0",
+    "owner": {
+      "id": "john.doe@company.com",
+      "name": "John Doe"
+    },
+    "team": {
+      "id": "sales-analytics",
+      "name": "Sales Analytics",
+      "description": "Team responsible for the sales orders data product",
+      "tags": ["sales", "analytics"],
+      "customProperties": [
+        {
+          "property": "costCenter",
+          "value": "CC-001",
+          "description": "Cost center of the team"
+        },
+        {
+          "property": "size",
+          "value": 4
+        }
+      ],
+      "authoritativeDefinitions": [
+        {
+          "url": "https://wiki.company.com/teams/sales-analytics",
+          "type": "teamPage",
+          "description": "Team page"
+        }
+      ],
+      "x-team-extension": {
+        "channel": "#sales-analytics"
+      },
+      "members": [
+        {
+          "username": "john.doe@company.com",
+          "role": "owner"
+        },
+        {
+          "username": "jane.smith@company.com",
+          "name": "Jane Smith",
+          "role": "data steward",
+          "dateIn": "2026-01-10",
+          "description": "Data steward of the sales domain",
+          "tags": ["steward"],
+          "customProperties": [
+            {
+              "property": "seniority",
+              "value": "senior"
+            }
+          ],
+          "authoritativeDefinitions": [
+            {
+              "url": "https://wiki.company.com/people/jane.smith",
+              "type": "profile"
+            }
+          ],
+          "x-member-extension": true
+        },
+        {
+          "username": "mark.brown@company.com",
+          "role": "technical owner",
+          "dateOut": "2026-06-30",
+          "replacedByUsername": "paul.green@company.com"
+        },
+        {
+          "username": "paul.green@company.com",
+          "role": "technical owner",
+          "dateIn": "2026-07-01"
+        }
+      ]
+    },
+    "contactPoints": [
+      {
+        "name": "Sales Analytics support",
+        "channel": "email",
+        "address": "sales-analytics@company.com"
+      }
+    ]
+  }
+}
